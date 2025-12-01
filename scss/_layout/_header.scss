@@ -1,0 +1,337 @@
+.basic-width {
+	max-width: 1280px;
+	margin: 0 auto;
+}
+
+.header-top {
+	padding: 12px 0;
+	position: relative;
+}
+
+.header-wrapper {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+
+	.logo-menu {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		.header-logo {
+			margin-right: 80px;
+			img {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+			}
+		}
+        
+		.header-menu {
+			@media screen and (max-width: $breakpoint-xl) {
+				position: absolute;
+				top: 100%;
+				left: 0;
+				width: 100%;
+				height: calc(100vh - 108px);
+				background-color: $white;
+				flex-direction: column;
+				align-items: flex-start;
+				padding: 40px 30px;
+				transform: translateY(-10%);
+				opacity: 0;
+				visibility: hidden;
+				transition: all 0.3s ease;
+				z-index: 99;
+				overflow-y: scroll;
+
+				/* Показ мобільного меню */
+				&.active {
+					transform: translateY(0);
+					opacity: 1;
+					visibility: visible;
+				}
+			}
+
+
+			.menu {
+				display: flex;
+				justify-content: space-between;
+				width: 547px;
+
+				@media screen and (max-width: $breakpoint-xl) {
+					flex-direction: column;
+					width: 100%;
+					gap: 20px;
+				}
+	
+				li {
+					position: relative;
+
+					@media screen and (max-width: $breakpoint-xl) {
+						width: 100%;
+						border-bottom: 2px solid $Grey3;
+						padding-bottom: 14px;
+					}
+
+					a {
+						font-size: 16px;
+						font-weight: 600;
+						color: $Grey;
+						display: block;
+						padding: 24px 0;
+
+						@media screen and (max-width: $breakpoint-xl) {
+							padding: 14px 0;
+							font-size: 18px;
+						}
+					}
+
+					&:hover > a {
+						color: $Ashford;
+						transition: all 0.2s ease;
+					}
+
+					  /* Підменю */
+					.header-sublist-wrap {
+						position: absolute;
+						top: 100%;
+						left: -95px;
+						background: $white;
+						opacity: 0;
+						visibility: hidden;
+						transform: translateY(10px);
+						transition: all 0.3s ease;
+						width: 285px;
+						text-align: start;
+						padding: 20px;
+						z-index: 10;
+						
+						@media screen and (max-width: $breakpoint-xl) {
+							position: static;
+							width: 100%;
+							padding: 0;
+							margin-top: 10px;
+
+							opacity: 0;
+							visibility: hidden;
+							transform: none;
+							display: none;
+						}
+
+						.header-sublist {
+							li {
+								border-bottom: 2px solid $Grey3;
+
+								@media screen and (max-width: $breakpoint-xl) {
+									border: none;
+								}
+								a {
+									display: block;
+									color: $Grey;
+									padding: 16px 20px;
+									font-size: 15px;
+									font-weight: 500;
+									text-decoration: none;
+									transition: all 0.2s ease;
+
+									@media screen and (max-width: $breakpoint-xl) {
+										padding: 12px 0;
+										font-size: 16px;
+
+										&:hover {
+											background: none;
+											border-right: none;
+										}
+									}
+
+									&:hover {
+										background: $Grey3;
+										border-right: 3px solid $Ashford2;
+										transition: all 0.3s ease;
+									}
+
+									&::after {
+										display: none;
+									}
+								}
+							}
+						}
+					}
+
+					&:hover .header-sublist-wrap {
+						opacity: 1;
+						visibility: visible;
+						transform: translateY(0);
+					}
+				}
+
+				.has-submenu {
+					position: relative;
+
+					&.open {
+						.header-sublist-wrap {
+							opacity: 1;
+							visibility: visible;
+							transform: translate(0);
+							display: block;
+						}
+
+						a::after {
+							border-color: $Ashford;
+							transform: rotate(-135deg); // стрілка вгору
+						}
+					}
+
+					a {
+
+						&::after {
+							position: absolute;
+							content: "";
+							width: 8px;
+							height: 8px;
+							right: -21px;
+							top: 27px;
+							border-bottom: 2px solid $Grey;
+							border-right: 2px solid $Grey;
+							transform: rotate(45deg);
+							transition: all 0.3s ease;	
+
+							@media screen and (max-width: $breakpoint-xl) {
+								right: 0;
+								top: 20px;
+							}
+						}
+
+							&:hover > a {
+							color: $Ashford;
+
+							&::after {
+								border-color: $Ashford;
+							}
+						}
+					}	
+				}
+			}
+		}
+	}
+
+	
+
+	.header-btn {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 20px;
+
+		.open-button {
+
+			.open-btn {
+				padding: 14px 24px;
+				text-align: center;
+				color: $white;
+				border: 2px solid $Ashford;
+				background: $Ashford;
+				border-radius: 50px;
+				font-size: 19px;
+				font-weight: 700;
+				display: block;
+				cursor: pointer;
+				transition: all 0.3s ease;
+
+				&:hover {
+					background: $Ashford2;
+				}
+
+				@media screen and (max-width: $breakpoint-xl) {
+					padding: 12px 20px;
+					font-size: 17px;
+				}
+			}
+		}
+
+		.search-button {
+			position: relative;
+			width: 52px;
+			height: 52px;
+			background-color:$Grey3;
+			background-image: url(../img/search1.png);
+			background-repeat: no-repeat;
+			background-position: 13px;
+			border-radius: 50%;
+			border: 1px solid $Grey2;
+			cursor: pointer;
+			.search-btn {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+			@media screen and (max-width: $breakpoint-xl) {
+				width: 50px;
+				height: 50px;
+			}
+
+		}
+
+		.burger {
+			position: relative;
+			width: 30px;
+			height: 22px;
+			cursor: pointer;
+			display: none;
+			z-index: 55;
+
+			@media screen and (max-width: $breakpoint-xl) {
+				display: block;
+			}
+
+			span,
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				width: 100%;
+				height: 3px;
+				background-color: $Ashford4;
+				transition: all 0.3s ease;
+				border-radius: 2px;
+			}
+
+			span {
+				top: 50%;
+				transform: translateY(-50%);
+			}
+
+			&::before {
+				top: 0;
+			}
+
+			&::after {
+				bottom: 0;
+			}
+
+			&.active {
+				span {
+					transform: translateY(-50%) rotate(45deg);
+				}
+
+				&:before {
+					transform: translateY(10px) rotate(-45deg);
+				}
+
+				&::after {
+					opacity: 0;
+				}
+			}
+		}
+	}
+}
+
+
+body.lock {
+	overflow: hidden;
+}

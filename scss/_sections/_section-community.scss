@@ -1,0 +1,57 @@
+.community-section {
+    padding: 64px 0;
+    background: $Group4;
+
+    @media screen and (max-width: $breakpoint-lg) {
+        padding: 24px 0;
+    }
+
+    .community-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: $white;
+        margin-bottom: 24px;
+    }
+
+    .community-text {
+        font-size: 16px;
+        font-weight: 500;
+        color: $white;
+        margin-bottom: 24px;
+    }
+
+    .community-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 7fr;
+
+        @media screen and (max-width: $breakpoint-lg) {
+            grid-template-columns: none;
+        }
+
+        .first-wrapper {
+            border-right: 1px solid $white;
+            margin-right: 30px; 
+            
+            @media screen and (max-width: $breakpoint-lg) {
+                padding-bottom: 20px;
+                border-bottom: 1px solid $white;
+                border-right: 0;
+                margin-right: 0;
+            }
+        }
+
+        .second-wrapper {
+            display: grid;
+            grid-template-columns: repeat(7,1fr);
+            grid-column-gap: 35px; 
+            
+            @media screen and (max-width: $breakpoint-lg) {
+                grid-template-columns: repeat(3,1fr);
+                grid-template-rows: repeat(3,1fr);
+                grid-column-gap: 51px;
+                grid-row-gap: 24px;
+                margin-top: 16px;
+            }
+        }   
+    }   
+}

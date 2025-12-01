@@ -1,0 +1,66 @@
+.learners-section {
+    padding: 80px 0;
+
+    @media screen and (max-width: $breakpoint-lg) {
+        padding: 24px;
+    }
+    .learners-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @media screen and (max-width: $breakpoint-lg) {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .learners-image {
+            width: 47%;
+            img {
+                width: 100%;
+                height: auto;
+                object-fit: cover;
+            }
+
+            @media screen and (max-width: $breakpoint-lg) {
+                width: 100%;
+            }
+        }
+
+        .learners-content {
+            width: 47%;
+
+            @media screen and (max-width: $breakpoint-lg) {
+                width: 100%;
+            }
+            .learners-title {
+                font-size: 30px;
+                font-weight: 800;
+                color: $Grey;
+                margin-bottom: 24px;
+            }
+
+            .learners-text {
+                font-size: 18px;
+                font-weight: 400;
+                line-height: 150%;
+                color: $Grey;
+                margin-bottom: 24px;
+            }
+
+            .learners-button {
+                .learners-btn {
+                    transition: all 0.3s ease;
+                    &:hover {
+                        background-color: $Ashford2;
+                    }
+                  @media screen and (max-width: $breakpoint-lg) {
+                    display: block;
+                  }
+                }
+            }
+        }
+    }
+}
+
+

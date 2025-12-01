@@ -1,0 +1,300 @@
+.footer {
+   padding: 50px 0;
+   border-top: 1px solid $Grey2;
+
+   @media screen and (max-width: $breakpoint-lg) {
+    padding: 24px 0;
+   }
+
+   .footer-top {
+
+        .footer-wrapper {
+            display: flex;
+            justify-content: space-between;
+
+            @media screen and (max-width: $breakpoint-lg) {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .footer-left {
+                width: 30%;
+
+                @media screen and (max-width: $breakpoint-lg) {
+                    width: 100%;
+                }
+
+                .left-info {
+                    font-size: 14px;
+                    font-weight: 400;
+                    line-height: 160%;
+                    color: $Grey;
+                    margin-top: 32px;
+                }
+            }
+
+            .footer-right {
+                
+                width: 67%;
+
+                @media screen and (max-width: $breakpoint-lg) {
+                    width: 100%;
+                }
+
+                .footer-right-wrapper {
+                    display: flex;
+                    justify-content: space-between;
+
+                    @media screen and (max-width: $breakpoint-lg) {
+                        flex-direction: column;
+                        gap: 25px;
+                    }
+
+                    .right-part {
+                        width: 20%;
+
+                        @media screen and (max-width: $breakpoint-lg) {
+                            width: 100%;
+                        }
+
+                        .right-title {
+                            font-size: 16px;
+                            font-weight: 800;
+                            color: $Grey;
+                            margin-bottom: 16px;
+
+                            @media screen and (max-width: $breakpoint-lg) {
+                                font-size: 16px;
+                                font-weight: 800;
+                                //border-bottom: 2px solid $Ashford;
+                                border-bottom: none;
+                                padding-bottom: 24px;
+                                position: relative;
+    
+                                &::after {
+                                    position: absolute;
+                                    display: block;
+                                    content: "";
+                                    width: 10px;
+                                    height: 10px;
+                                    right: 32px;
+                                    top: 2px;
+                                    border-top: 2px solid $Grey;
+                                    border-right: 2px solid $Grey;
+                                    transform: rotate(135deg);
+                                }
+                            }
+                        }
+    
+                        .menu-right-part {
+                            
+                            @media screen and (max-width: $breakpoint-lg) {
+                                overflow: hidden;
+                                max-height: 0;                // Базове закриття
+                                opacity: 0;                   // Приховано
+                                transition: max-height 0.4s ease, opacity 0.4s ease;
+                            }
+
+                            li {
+                            margin-bottom: 16px;
+    
+                                a {
+                                font-size: 16px;
+                                font-weight: 400;
+                                color: $Grey;
+                                }
+                            }
+                        }
+    
+                        &.open {
+                            .right-title {
+                                color: $Ashford2;
+                                font-weight: 800;
+
+                                &::after {
+                                    border-color: $Ashford2;
+                                    transform: rotate(-45deg);
+                                }
+                            }
+
+                            .menu-right-part {
+                                max-height: 500px;    // достатньо велике значення під твій контент
+                                opacity: 1;
+                            }
+                        }
+                    }
+                }   
+            }
+        }
+   }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 32px;
+
+        @media screen and (max-width: $breakpoint-lg) {
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .icon-wrapper {
+            width: 13%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            @media screen and (max-width: $breakpoint-lg) {
+                justify-content: center;
+                width: 100%;
+                gap: 20px;
+            }
+
+            .icop-part {
+                // width: 12%;
+                
+                img {
+                    width: 100%;
+                    height: auto;
+                    object-fit: cover;
+                }
+            }
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+
+            @media screen and (max-width: $breakpoint-lg) {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .footer-title {
+                font-size: 16px;
+                font-weight: 400;
+                color: $Grey;
+            }
+
+            .footer-subtitle {
+                margin-left: 30px;
+
+                span {
+                    font-size: 16px;
+                    font-weight: 400;
+                    color: $Grey;
+                }
+
+                .footer-link-subtitle {
+                    font-size: 16px;
+                    font-weight: 400;
+                    color: $Ashford2;
+                }
+            }
+        }
+    }
+}
+
+// @media (max-width: 768px) {
+
+//     .footer {
+//         padding: 24px 0;
+
+//         .footer-top {
+
+//             .footer-wrapper{
+//                 display: flex;
+//                 flex-direction: column;
+
+//                 .footer-left {
+//                     width: 100%;
+//                     margin-bottom: 48px;
+//                 }
+
+//                 .footer-right {
+                   
+//                     width: 100%;
+
+//                     .footer-right-wrapper {
+//                         display: flex;
+//                         flex-direction: column;
+
+//                         .right-part {
+//                             width: 100%; 
+//                             display: block;
+     
+//                             .right-title {
+//                              font-size: 16px;
+//                              font-weight: 400;
+//                              //border-bottom: 2px solid $Ashford;
+//                              border-bottom: none;
+//                              padding-bottom: 24px;
+//                              position: relative;
+     
+//                                  &::after {
+//                                      position: absolute;
+//                                      display: block;
+//                                      content: "";
+//                                      width: 10px;
+//                                      height: 10px;
+//                                      right: 32px;
+//                                      top: 7px;
+//                                      border-top: 2px solid $Grey;
+//                                      border-right: 2px solid $Grey;
+//                                      transform: rotate(135deg);
+//                                  }
+//                             }
+     
+//                             .menu-right-part {
+//                              display: none;
+//                             }
+//                          }
+
+//                          .right-part.open {
+
+//                             .right-title {
+//                                 border-bottom: 2px solid $Ashford;
+    
+//                                 &::after {
+//                                     transform: rotate(-45deg);
+//                                 }
+//                             }
+    
+//                             .menu-right-part {
+//                                 display: block;
+//                                 margin-bottom: 24px;
+    
+//                                 li {
+//                                     margin-bottom: 48px;
+//                                 }
+//                             }
+//                         }
+//                     }   
+//                 }
+//             }
+//         }
+
+//         .footer-bottom {
+//             display: flex;
+//             flex-direction: column;
+
+//             .icon-wrapper {
+//                 width: 100%;
+//                 display: flex;
+//                 justify-content: center;
+//                 margin-bottom: 21px;
+//             }
+
+//             .footer-info {
+//                 display: flex;
+//                 flex-direction: column;
+//                 align-items: center;
+
+//                 .footer-subtitle {
+//                     margin-top: 20px;
+//                 }
+//             }
+//         }
+//     }
+// }
